@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  username  String   @unique
+  email     String   @unique
+  password  String
+  role      Role     @default(FIELD_WORKER)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  surveys Survey[]
+
+  @@map("users")
+}
+
+model Survey {
+  id          String       @id @default(uuid())
+  clientId    String       @unique @map("client_id")
+  name        String
+  description String?
+  status      SurveyStatus @default(IN_PROGRESS)
+  startDate   DateTime     @map("start_date")
+  endDate     DateTime?    @map("end_date")
+  latitude    Float?
+  longitude   Float?
+  userId      String       @map("user_id")
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
+  syncedAt    DateTime?    @map("synced_at")
+
+  user  User   @relation(fields: [userId], references: [id])
+  trees Tree[]
+
+  @@map("surveys")
+}
+
+model Tree {
+  id           String   @id @default(uuid())
+  clientId     String   @unique @map("client_id")
+  surveyId     String   @map("survey_id")
+  species      String
+  speciesOther String?  @map("species_other")
+  dbh          Float
+  height       Float?
+  latitude     Float
+  longitude    Float
+  accuracy     Float?
+  notes        String?
+  photoUrl     String?  @map("photo_url")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+  syncedAt     DateTime? @map("synced_at")
+
+  survey Survey @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+
+  @@index([surveyId])
+  @@index([species])
+  @@map("trees")
+}
+
+model Species {
+  id         String @id @default(uuid())
+  commonName String @map("common_name")
+  scientific String?
+  category   String?
+
+  @@map("species")
+}
+
+enum Role {
+  ADMIN
+  FIELD_WORKER
+}
+
+enum SurveyStatus {
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
