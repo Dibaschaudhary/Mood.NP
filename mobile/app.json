@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "Forest Inventory",
+    "slug": "forest-inventory",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#2d6a4f"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "We need your location to record tree positions.",
+        "NSCameraUsageDescription": "We need camera access to photograph trees."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#2d6a4f"
+      },
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA"
+      ],
+      "package": "com.forestinventory.app"
+    },
+    "plugins": [
+      "expo-location",
+      "expo-camera",
+      "expo-sqlite"
+    ]
+  }
+}
