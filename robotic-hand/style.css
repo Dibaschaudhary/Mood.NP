@@ -1,0 +1,186 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0a0a0f;
+  color: #e0e0e0;
+  font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+#three-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Webcam preview in corner */
+#webcam-container {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  width: 240px;
+  height: 180px;
+  border: 2px solid rgba(0, 200, 255, 0.4);
+  border-radius: 10px;
+  overflow: hidden;
+  z-index: 10;
+  background: #000;
+  box-shadow: 0 0 20px rgba(0, 200, 255, 0.15);
+  display: none;
+}
+
+#webcam-container.active {
+  display: block;
+}
+
+#webcam {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+#landmark-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(-1);
+}
+
+/* HUD */
+#hud {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  text-align: center;
+}
+
+#hud-title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: #00c8ff;
+  text-shadow: 0 0 20px rgba(0, 200, 255, 0.5);
+  margin-bottom: 10px;
+}
+
+#status-bar {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  font-size: 13px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+#fps-counter {
+  color: #7ed957;
+}
+
+#tracking-status {
+  transition: color 0.3s;
+}
+
+#tracking-status.status-on {
+  color: #7ed957;
+}
+
+#tracking-status.status-off {
+  color: #ff4444;
+}
+
+/* Controls */
+#controls {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+#toggle-btn {
+  padding: 14px 40px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  border: 2px solid;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  background: transparent;
+}
+
+#toggle-btn.btn-start {
+  color: #00c8ff;
+  border-color: #00c8ff;
+}
+
+#toggle-btn.btn-start:hover {
+  background: rgba(0, 200, 255, 0.15);
+  box-shadow: 0 0 30px rgba(0, 200, 255, 0.3);
+}
+
+#toggle-btn.btn-stop {
+  color: #ff4444;
+  border-color: #ff4444;
+}
+
+#toggle-btn.btn-stop:hover {
+  background: rgba(255, 68, 68, 0.15);
+  box-shadow: 0 0 30px rgba(255, 68, 68, 0.3);
+}
+
+/* Scanning line effect */
+@keyframes scan-line {
+  0% { top: -2px; }
+  100% { top: 100%; }
+}
+
+#webcam-container.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: rgba(0, 200, 255, 0.5);
+  animation: scan-line 3s linear infinite;
+  z-index: 2;
+}
+
+/* Background grid */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(0, 200, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 200, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  z-index: 0;
+  pointer-events: none;
+}
